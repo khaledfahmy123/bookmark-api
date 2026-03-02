@@ -1,0 +1,117 @@
+{
+    "info": {
+      "name": "bookmark-api-tests",
+      "description": "tests for bookmark-api",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "get-all",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/bookmarks",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks"]
+          }
+        }
+      },
+      {
+        "name": "get-one",
+        "request": {
+          "method": "GET",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/bookmarks/{{bookmarkId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks", "{{bookmarkId}}"]
+          }
+        }
+      },
+      {
+        "name": "create",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"url\": \"https://example.com\",\n  \"title\": \"Example\",\n  \"description\": \"sample bookmark\",\n  \"tags\": [\"sample\", \"test\"]\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/bookmarks",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks"]
+          }
+        }
+      },
+      {
+        "name": "create-invalid",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"url\": \"not-a-url\",\n  \"title\": \"\"\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/bookmarks",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks"]
+          }
+        }
+      },
+      {
+        "name": "update",
+        "request": {
+          "method": "PUT",
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Example-upd\",\n  \"description\": \"updated desc\",\n  \"tags\": [\"updated\"]\n}"
+          },
+          "url": {
+            "raw": "http://localhost:3000/bookmarks/{{bookmarkId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks", "{{bookmarkId}}"]
+          }
+        }
+      },
+      {
+        "name": "delete",
+        "request": {
+          "method": "DELETE",
+          "header": [],
+          "url": {
+            "raw": "http://localhost:3000/bookmarks/{{bookmarkId}}",
+            "protocol": "http",
+            "host": ["localhost"],
+            "port": "3000",
+            "path": ["bookmarks", "{{bookmarkId}}"]
+          }
+        }
+      }
+    ],
+    "variable": [
+      {
+        "key": "bookmarkId",
+        "value": "69a52b0a90c7d381a155649e",
+      }
+    ]
+  }
