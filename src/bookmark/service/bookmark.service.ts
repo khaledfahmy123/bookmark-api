@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateBookmarkDto } from '../dto/create-bookmark.dto';
 import { UpdateBookmarkDto } from '../dto/update-bookmark.dto';
 import { BookmarkRepo } from '../data/bookmark.repo';
@@ -11,19 +11,34 @@ export class BookmarkService {
     return this.bookmarkRepo.getAll();
   }
 
-  getOne(id: string) {
-    return this.bookmarkRepo.getOne(id);
+  async getOne(id: string) {
+    const bookmark = await this.bookmarkRepo.getOne(id);
+    if (!bookmark) {
+      throw new NotFoundException('Bookmark not found');
+    }
+
+    return bookmark;
   }
 
   create(bookmark: CreateBookmarkDto) {
     return this.bookmarkRepo.create(bookmark);
   }
 
-  update(id: string, bookmark: UpdateBookmarkDto) {
-    return this.bookmarkRepo.update(id, bookmark);
+  async update(id: string, bookmark: UpdateBookmarkDto) {
+    const updated = await this.bookmarkRepo.update(id, bookmark);
+    if (!updated) {
+      throw new NotFoundException('Bookmark not found');
+    }
+
+    return updated;
   }
 
-  delete(id: string) {
-    return this.bookmarkRepo.delete(id);
+  async delete(id: string) {
+    const deleted = await this.bookmarkRepo.delete(id);
+    if (!deleted) {
+      throw new NotFoundException('Bookmark not found');
+    }
+
+    return deleted;
   }
 }
