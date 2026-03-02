@@ -11,28 +11,28 @@ export class BookmarkRepo {
     @InjectModel(Bookmark.name) private bookmarkModel: Model<BookmarkDocument>,
   ) {}
 
-  async getAll(): Promise<BookmarkDocument[]> {
+  async getAll() {
     return this.bookmarkModel.find().exec();
   }
 
-  async getOne(id: string): Promise<BookmarkDocument> {
+  async getOne(id: string) {
     return this.bookmarkModel.findById(id).exec();
   }
 
-  async create(bookmark: CreateBookmarkDto): Promise<BookmarkDocument> {
+  async create(bookmark: CreateBookmarkDto) {
     return this.bookmarkModel.create(bookmark);
   }
 
   async update(
     id: string,
     bookmark: UpdateBookmarkDto,
-  ): Promise<BookmarkDocument> {
+  ) {
     return this.bookmarkModel
       .findByIdAndUpdate(id, bookmark, { new: true })
       .exec();
   }
 
-  async delete(id: string): Promise<BookmarkDocument> {
+  async delete(id: string) {
     return this.bookmarkModel.findByIdAndDelete(id).exec();
   }
 }
