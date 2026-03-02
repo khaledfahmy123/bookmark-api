@@ -23,10 +23,7 @@ export class BookmarkRepo {
     return this.bookmarkModel.create(bookmark);
   }
 
-  async update(
-    id: string,
-    bookmark: UpdateBookmarkDto,
-  ) {
+  async update(id: string, bookmark: UpdateBookmarkDto) {
     return this.bookmarkModel
       .findByIdAndUpdate(id, bookmark, { new: true })
       .exec();
