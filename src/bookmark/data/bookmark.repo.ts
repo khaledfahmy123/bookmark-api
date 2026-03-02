@@ -7,25 +7,32 @@ import { UpdateBookmarkDto } from '../dto/update-bookmark.dto';
 
 @Injectable()
 export class BookmarkRepo {
-    constructor(@InjectModel(Bookmark.name) private bookmarkModel: Model<BookmarkDocument>) {}
+  constructor(
+    @InjectModel(Bookmark.name) private bookmarkModel: Model<BookmarkDocument>,
+  ) {}
 
-    async getAll(): Promise<BookmarkDocument[]> {
-        return this.bookmarkModel.find().exec();
-    }
+  async getAll(): Promise<BookmarkDocument[]> {
+    return this.bookmarkModel.find().exec();
+  }
 
-    async getOne(id: string): Promise<BookmarkDocument> {
-        return this.bookmarkModel.findById(id).exec();
-    }
+  async getOne(id: string): Promise<BookmarkDocument> {
+    return this.bookmarkModel.findById(id).exec();
+  }
 
-    async create(bookmark: CreateBookmarkDto): Promise<BookmarkDocument> {
-        return this.bookmarkModel.create(bookmark);
-    }
+  async create(bookmark: CreateBookmarkDto): Promise<BookmarkDocument> {
+    return this.bookmarkModel.create(bookmark);
+  }
 
-    async update(id: string, bookmark: UpdateBookmarkDto): Promise<BookmarkDocument> {
-        return this.bookmarkModel.findByIdAndUpdate(id, bookmark, { new: true }).exec();
-    }
+  async update(
+    id: string,
+    bookmark: UpdateBookmarkDto,
+  ): Promise<BookmarkDocument> {
+    return this.bookmarkModel
+      .findByIdAndUpdate(id, bookmark, { new: true })
+      .exec();
+  }
 
-    async delete(id: string): Promise<BookmarkDocument> {
-        return this.bookmarkModel.findByIdAndDelete(id).exec();
-    }
+  async delete(id: string): Promise<BookmarkDocument> {
+    return this.bookmarkModel.findByIdAndDelete(id).exec();
+  }
 }

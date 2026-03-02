@@ -7,7 +7,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Bookmark.name, schema: BookmarkSchema }]),
+    MongooseModule.forFeature([
+      { name: Bookmark.name, schema: BookmarkSchema },
+    ]),
   ],
   controllers: [BookmarkController],
   providers: [BookmarkService, BookmarkRepo],
