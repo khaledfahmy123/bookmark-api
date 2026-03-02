@@ -1,8 +1,12 @@
-import { IsNotEmpty, IsString, IsOptional, IsArray, IsUrl } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsString,
+  IsOptional,
+  IsArray,
+  IsUrl,
+} from 'class-validator';
 
 export class CreateBookmarkDto {
-
-
   @IsUrl()
   url: string;
 

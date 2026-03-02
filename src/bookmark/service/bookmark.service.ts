@@ -6,24 +6,23 @@ import { UpdateBookmarkDto } from '../dto/update-bookmark.dto';
 export class BookmarkService {
   constructor() {}
 
-
-  getAll(){
+  getAll() {
     return [];
   }
 
-  getOne(id: string){
+  getOne(id: string) {
     return {};
   }
 
-  create(bookmark: CreateBookmarkDto){
-    return {};
-  }
-  
-  update(id: string, bookmark: UpdateBookmarkDto){
+  create(bookmark: CreateBookmarkDto) {
     return {};
   }
 
-  delete(id: string){
+  update(id: string, bookmark: UpdateBookmarkDto) {
+    return {};
+  }
+
+  delete(id: string) {
     return {};
   }
 }
